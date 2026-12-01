@@ -15,17 +15,17 @@ import { criarAnimalValidator, atualizarAnimalValidator } from "../validators/an
 const router = Router();
 
 //1º - ROTAS FIXAS E DE BUSCA
-router.get("/animais", AnimalController.listar);
-router.get("/animais/busca", AnimalController.buscarPorFiltro)
+router.get("/animais", (req, res) => AnimalController.listar(req, res));
+router.get("/animais/busca", (req, res) => AnimalController.buscarPorFiltro(req, res));
 
 //2º - ROTAS DE BUSCA COM PARÂMETRO DINÂMICO
-router.get("/animais/:id", AnimalController.buscarPorId);
+router.get("/animais/:id", (req, res) => AnimalController.buscarPorId(req, res));
 
 //3º  - ROTAS DE ESCRITA E REMOÇÃO (ESTÁTICAS E DINÂMICAS)
-router.post("/animais", validarDados(criarAnimalValidator), AnimalController.cadastrar);
-router.put("/animais/:id", validarDados(criarAnimalValidator), AnimalController.atualizar)
-router.patch("/animais/:id", validarDados(atualizarAnimalValidator), AnimalController.atualizarParcial)
-router.delete("/animais/:id", AnimalController.deletar);
+router.post("/animais", validarDados(criarAnimalValidator), (req, res) => AnimalController.cadastrar(req, res));
+router.put("/animais/:id", validarDados(criarAnimalValidator), (req, res) => AnimalController.atualizar(req, res));
+router.patch("/animais/:id", validarDados(atualizarAnimalValidator), (req, res) => AnimalController.atualizarParcial(req, res));
+router.delete("/animais/:id", (req, res) => AnimalController.deletar(req, res));
 
 //EXPORTA AS ROTAS CONFIGURADAS PARA SEREM USADAS NO APP.TS
 export default router;
