@@ -15,4 +15,4 @@ export interface UserData{
 export interface IUserRepository {
     findByEmail(email: string): Promise<UserData | null>;
     create(data: CreateUserDTO): Promise<UserData>;
-    
+}
