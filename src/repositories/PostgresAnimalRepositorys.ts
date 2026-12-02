@@ -1,6 +1,6 @@
 import prisma from "../config/dbConnectPostgres.js";
 import type {AnimalRepository, AnimalDTO, FiltroAnimalDTO} from "./AnimalRepository.js";
-import type { Prisma } from "../generate/prisma/client.js";
+import type { Prisma } from "../generated/prisma/client.js";
 
 export class PostgresAnimalRepository implements AnimalRepository {async listar(): Promise<AnimalDTO[]> {
     const animais = await prisma.animal.findMany();
