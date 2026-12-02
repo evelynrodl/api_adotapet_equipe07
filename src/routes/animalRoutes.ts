@@ -2,7 +2,7 @@
 import { Router } from "express";
 
 ///IMPORTA O CONTROLLER DE ANIMAIS
-import AnimalController from "../controllers/animalControler.js";
+import AnimalController from "../controllers/animalController.js";
 
 //IMPORTA O MIDDLEWARE (VALIDAÇÃO DE DADOS)
 import { validarDados } from "../middlewares/dataValidator.js";

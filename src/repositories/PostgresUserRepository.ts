@@ -1,4 +1,4 @@
-//IMPORTACOES BANCO DE DADOS E O REPOSITORIO DO USUARIO 
+//IMPORTACOES BANCO DE DADOS E O REPOSITORIO DO USUARIO
 import prisma from "../config/dbConnectPostgres.js"
 import type { CreateUserDTO, IUserRepository, UserData } from "./IUserRepository.js"
 
