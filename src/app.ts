@@ -21,8 +21,9 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 
-//REGISTRAR AS ROTAS DE "ANIMAIS" NA APLICAÇÃO
+//REGISTRAR AS ROTAS NA APLICAÇÃO
 app.use(animalRoutes);
+app.use(authRoutes);
 
 
 export default app;
