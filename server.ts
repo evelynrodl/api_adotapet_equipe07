@@ -4,34 +4,29 @@ import conectaNaDatabase from "./src/config/dbConnect.js";
 import prisma from "./src/config/dbConnectPostgres.js";
 
 const porta = process.env.PORT || 3000;
-const dbType = (process.env.DB_TYPE || "mongo").toLowerCase();//pROCESSAR A VARIAVEL db_tYPE
+const dbType = (process.env.DB_TYPE || "mongo").toLowerCase();
 
 async function inicializarServidor() {
     try {
-        if (dbType === "postgres"){
+        if (dbType === "postgres" || dbType === "postgre") {
             await prisma.$connect();
             console.log("Conexão com o PostgreSQL realizada com sucesso!");
+        } else {
+            const conexao = await conectaNaDatabase();
+            console.log("Conexão com o MongoDB realizada com sucesso!");
+            conexao.on("error", (erro) => {
+                console.error("Erro ao conectar com o MongoDB:", erro);
+            });
         }
-
-        const conexao = await conectaNaDatabase();
-
-        console.log("Conexão com o MongoDB realizada com sucesso!");
-
-        conexao.on("error", (erro) => {
-            console.error("Erro ao conectar com o MongoDB:", erro);
-        });
 
         app.listen(porta, () => {
             console.log(`Servidor em execução na porta ${porta} utilizando [${dbType.toUpperCase()}]...`);
         });
 
     } catch (erro) {
-        console.error(
-            "Falha ao inicializar o servidor ou banco de dados:",
-            erro
-        )};
-
+        console.error("Falha ao inicializar o servidor ou banco de dados:", erro);
         process.exit(1);
     }
+}
 
 inicializarServidor();
