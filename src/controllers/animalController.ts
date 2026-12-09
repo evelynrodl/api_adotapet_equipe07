@@ -11,10 +11,10 @@ class AnimalController {
     }
 
     // GET - LISTAR TODOS OS ANIMAIS
-     async listar(req: Request, res: Response) {
+    async listar(req: Request, res: Response) {
         try {
         const listaAnimal = await this.AnimalRepository.listar();
-           
+
             res.status(200).json(listaAnimal);
 
         } catch (error) {
@@ -104,7 +104,7 @@ class AnimalController {
 
 
     // POST - CADASTRAR UM NOVO ANIMAL
-     async cadastrar(
+    async cadastrar(
         req: Request<{}, {}, InterfaceAnimal>,
         res: Response
     ) {
@@ -125,7 +125,7 @@ class AnimalController {
 
 
     // PUT - ATUALIZAR UM ANIMAL COMPLETAMENTE
-     async atualizar(
+    async atualizar(
         req: Request<{ id: string }, {}, InterfaceAnimal>,
         res: Response
     ) {
