@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-//CRIAR AS REGRAS PARA CADASTRO  (POST) E ATUALIZAÇÃO (PUT)
+//CRIAR AS REGRAS PARA CADASTRO (POST) E ATUALIZAÇÃO (PUT)
 export const criarAnimalValidator = z.object ({
     nome: z.string().min(3, "O nome deve ter pelo menos 3 caracteres."),
     especie: z.string().min(3, "A especie deve ter pelo menos 3 caracteres."),

@@ -189,7 +189,7 @@ class AnimalController {
 
 
     // DELETE - REMOVER UM ANIMAL
-     async deletar(
+    async deletar(
         req: Request<{ id: string }>,
         res: Response
     ) {

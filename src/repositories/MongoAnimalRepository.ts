@@ -3,26 +3,26 @@ import type { AnimalRepository, AnimalDTO, FiltroAnimalDTO } from "../repositori
 
 
 export class MongoAnimalRepository implements AnimalRepository{
-     async listar(): Promise<any>{
+    async listar(): Promise<any>{
         return await Animal.find({});
         
     }
 
-     async buscarPorId(id: string): Promise<any>{
-      return await Animal.findById(id);
+    async buscarPorId(id: string): Promise<any>{
+    return await Animal.findById(id);
     }
 
     async buscarPorFiltro(filtros: FiltroAnimalDTO): Promise<any>{
-         const filtro: Record<string, any> = {};
+        const filtro: Record<string, any> = {};
 
         if (filtros.raca) filtro.raca = filtros.raca;
         if (filtros.especie) filtro.especie = filtros.especie;
         if (filtros.porte) filtro.porte = { $regex: filtros.porte, $options: "i"};
         if (filtros.esquemaVacinal) filtro.esquemaVacinal = { $regex: filtros.esquemaVacinal, $options: "i"};
 
-         return await Animal.find(filtro);
+        return await Animal.find(filtro);
     }
- 
+
     async cadastrar (dados: AnimalDTO){
         return await Animal.create({
         nome: dados.nome,
