@@ -5,11 +5,11 @@ import type { CreateUserDTO, IUserRepository, UserData } from "./IUserRepository
 //CRIACAO DA CLASSE IMPLEMENTANDO O IUserRepository
 export class PostgresUserRepository implements IUserRepository {
     async findByEmail(email: string): Promise<UserData | null> {
-      const user = await prisma.user.findUnique({
+    const user = await prisma.user.findUnique({
         where: { email },
-      });
+    });
 
-      return user;
+    return user;
     }
 
     async create(data: CreateUserDTO): Promise<UserData> {

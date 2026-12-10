@@ -13,7 +13,8 @@ declare global{
 }
 
 export function authMiddleware(req: Request, res: Response, next: NextFunction): void {
-    //CAPTURA DO CABEÇALHO AUTHORIZATION
+
+//CAPTURA DO CABEÇALHO AUTHORIZATION
     const authHeader = req.headers.authorization;
 
     if (!authHeader) {
@@ -32,7 +33,7 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction):
         return;
     }
 
-    //ASSOCIAÇÃO COM O JWT AUTHENTICATION
+//ASSOCIAÇÃO COM O JWT AUTHENTICATION
     const jwtSecret = process.env.JWR_SECRET;
 
     if(!jwtSecret){
@@ -56,7 +57,7 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction):
             return;
         }
 
-        //Injetar o ID do usuário (decoded.sub) na requisição para ser utilizado nos controllers seguintes
+//Injetar o ID do usuário (decoded.sub) na requisição para ser utilizado nos controllers seguintes
         req.userID = decoded.sub;
 
         next();
