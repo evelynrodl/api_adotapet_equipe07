@@ -4,8 +4,9 @@ import { Router } from "express";
 ///IMPORTA O CONTROLLER DE ANIMAIS
 import AnimalController from "../controllers/animalController.js";
 
-//IMPORTA O MIDDLEWARE (VALIDAÇÃO DE DADOS)
+//IMPORTA O MIDDLEWARE (VALIDAÇÃO DE DADOS E PROTEÇÃO DE DADOS)
 import { validarDados } from "../middlewares/dataValidator.js";
+import { authMiddleware } from "../middlewares/authMiddleware.js";
 
 //IMPORTA OS SCHEMAS DO ZOD (VALIDADOR)
 import { criarAnimalValidator, atualizarAnimalValidator } from "../validators/animalValidator.js";
@@ -22,10 +23,10 @@ router.get("/animais/busca", (req, res) => AnimalController.buscarPorFiltro(req,
 router.get("/animais/:id", (req, res) => AnimalController.buscarPorId(req, res));
 
 //3º  - ROTAS DE ESCRITA E REMOÇÃO (ESTÁTICAS E DINÂMICAS)
-router.post("/animais", validarDados(criarAnimalValidator), (req, res) => AnimalController.cadastrar(req, res));
-router.put("/animais/:id", validarDados(criarAnimalValidator), (req, res) => AnimalController.atualizar(req, res));
-router.patch("/animais/:id", validarDados(atualizarAnimalValidator), (req, res) => AnimalController.atualizarParcial(req, res));
-router.delete("/animais/:id", (req, res) => AnimalController.deletar(req, res));
+router.post("/animais", authMiddleware, validarDados(criarAnimalValidator), (req, res) => AnimalController.cadastrar(req, res));
+router.put("/animais/:id", authMiddleware, validarDados(criarAnimalValidator), (req, res) => AnimalController.atualizar(req, res));
+router.patch("/animais/:id", authMiddleware, validarDados(atualizarAnimalValidator), (req, res) => AnimalController.atualizarParcial(req, res));
+router.delete("/animais/:id", authMiddleware, (req, res) => AnimalController.deletar(req, res));
 
 //EXPORTA AS ROTAS CONFIGURADAS PARA SEREM USADAS NO APP.TS
 export default router;
