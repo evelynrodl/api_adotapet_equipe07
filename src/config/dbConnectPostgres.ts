@@ -14,7 +14,7 @@ const basePrisma = new PrismaClient ({adapter});
 
 const prisma = basePrisma.$extends({
     query:{
-        livro:{
+        animal:{
             async $allOperations({args, query}) {
                 const userId = rlsStorage.getStore();
 
@@ -22,7 +22,7 @@ const prisma = basePrisma.$extends({
                     return query (args);
                 }
 
-                const [,result] = await basePrisma.$transiction
+                const [,result] = await basePrisma.$transaction
                 basePrisma.$executeRaw `SELECT set_config'('app.curent_user_id', ${userId}, true)
                 query(args)
                 ]);
