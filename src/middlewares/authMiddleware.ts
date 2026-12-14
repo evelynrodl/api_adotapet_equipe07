@@ -60,8 +60,12 @@ export function authMiddleware(req: Request, res: Response, next: NextFunction):
 //Injetar o ID do usuário (decoded.sub) na requisição para ser utilizado nos controllers seguintes
         req.userID = decoded.sub;
 
+//Propagar useId para todas as chamadas da requisição
+rlsStorage.run(decoded.sub, () => {
         next();
-        
+    
+    })
+
     }catch (error){
         res.status(401).json({
             message: "Token inválido ou expirado."
