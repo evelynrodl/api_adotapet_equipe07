@@ -22,9 +22,10 @@ const prisma = basePrisma.$extends({
                     return query (args);
                 }
 
-                const [,result] = await basePrisma.$transaction
-                basePrisma.$executeRaw `SELECT set_config'('app.curent_user_id', ${userId}, true)
-                query(args)
+                const [,result] = await basePrisma.$transaction([
+                basePrisma.$executeRaw `SELECT set_config('app.curent_user_id', ${userId}, 
+                true)`,
+              query(args),
                 ]);
 
                 return result;
