@@ -45,7 +45,7 @@
     "@types/swagger-ui-express": "^4.1.8",
     "prisma": "^7.10.1",
     "tst": "^9.5.0",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^7.0.2"
   }
 }
